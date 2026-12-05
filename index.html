@@ -1,1 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Bank — South Sudan's Digital Bank</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0f1e">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#0a0f1e;color:#fff;padding-bottom:100px}
+.top{padding:24px 20px 16px;background:linear-gradient(135deg,#f59e0b,#f97316,#0a0f1e);border-radius:0 0 28px 28px}
+.top h1{margin:0;font-size:26px;letter-spacing:1px}
+.top p{margin:6px 0 0;color:#fff;opacity:.9;font-size:13px}
+.pill{display:inline-block;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:20px;font-size:12px;margin-top:10px}
+.heroCard{background:#111c33;border:1px solid #26345c;border-radius:22px;padding:18px;margin:-10px 15px 0;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.heroCard small{color:#94a3b8;letter-spacing:1px;font-size:11px}
+.heroCard h2{margin:6px 0 0;font-size:34px}
+.heroCard p{margin:8px 0 0;color:#94a3b8;font-size:13px}
+.chipRow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{background:#1e293b;border:1px solid #334155;padding:7px 12px;border-radius:20px;font-size:12px}
+.chip.on{background:#f59e0b;color:#000;border-color:#f59e0b;font-weight:bold}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:15px}
+.act{background:#16213d;border:1px solid #26345c;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer}
+.act span{font-size:24px;display:block}
+.act b{font-size:12px;display:block;margin-top:6px}
+.act small{color:#94a3b8;font-size:10px}
+.box{background:#111c33;border:1px solid #26345c;border-radius:20px;padding:15px;margin:0 15px 15px}
+.box h3{margin:0 0 10px;font-size:16px}
+.box h3 span{color:#f59e0b}
+.item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #1e293b;font-size:14px}
+.item small{color:#94a3b8;display:block;font-size:11px}
+.tag{font-size:11px;padding:4px 9px;border-radius:20px;font-weight:bold}
+.green{background:#dcfce7;color:#166534}.red{background:#fee2e2;color:#991b1b}.gold{background:#fef3c7;color:#92400e}
+button{border:0;border-radius:14px;padding:14px;font-weight:bold;cursor:pointer}
+.btn-gold{background:linear-gradient(90deg,#f59e0b,#f97316);color:#000;width:100%;font-size:16px;margin:10px 0}
+.btn-dark{background:#1e293b;color:#fff;width:100%;margin:5px 0;border:1px solid #334155}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:13px;border:1px solid #334155;background:#0a0f1e;color:#fff;font-size:15px}
+label{font-size:13px;color:#94a3b8}
+.page{padding:18px}.page h2{margin:5px 0}.page p{color:#cbd5e1;font-size:14px;line-height:1.5}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;display:flex;justify-content:space-around;padding:12px 0 14px;border-top:1px solid #26345c;z-index:99}
+.nav button{background:none;color:#94a3b8;font-size:11px;padding:5px}
+.nav button.on{color:#f59e0b}
+.banner{background:linear-gradient(90deg,#7c3aed,#db2777);border-radius:18px;padding:16px;margin:0 15px 15px}
+.banner b{font-size:16px}.banner p{font-size:13px;color:#e9d5ff;margin:6px 0 0}
+.center{text-align:center}
+.logo{width:68px;height:68px;background:#f59e0b;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;padding:12px;background:#1e293b;color:#fff;font-size:13px}.tabs button.on{background:#f59e0b;color:#000}
+.offer{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}.offer div{min-width:160px;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:13px}
+</style>
+</head>
+<body>
 
+<!-- LOGIN / WELCOME -->
+<div id="p-login">
+<div style="padding:38px 20px 10px" class="center"><div class="logo">🏦</div><h1 style="font-size:30px;margin:12px 0 4px">EV BANK</h1><p style="color:#94a3b8;margin:0">South Sudan's First Truly Digital Bank</p><p style="color:#f59e0b;font-size:13px;font-weight:bold">Trusted in Juba • Used Globally 🌍</p></div>
+<div class="box"><h3>Welcome Back 👋</h3><label>Phone Number</label><input id="loginPhone" value="0920123456"><label>Enter PIN</label><input id="loginPin" type="password" value="1234" placeholder="****"><button class="btn-gold" onclick="login()">LOGIN SECURELY 🔒</button><button class="btn-dark" onclick="alert('Demo: Use PIN 1234. Real app will send OTP to your Digitel/Zain number.')">Create Free Account → It's Free</button><p style="text-align:center;font-size:12px;color:#94a3b8">🔒 256-bit Encryption • Fingerprint • Face ID • OTP</p></div>
+<div class="banner"><b>🎁 NEW USER BONUS</b><p>Get SSP 5,000 FREE when you invite 3 friends to EV Bank. No hidden charges.</p></div>
+<div class="box"><h3>Why 10,000+ South Sudanese Love EV Bank ❤️</h3><p>✅ Deposit in 30 sec via Digitel & Zain<br>✅ Send to KCB, Ivory, Cooperative, Equity<br>✅ Free transfers between EV Bank users<br>✅ ATM Cardless - No card needed<br>✅ Works even with slow internet</p></div>
+</div>
+
+<!-- HOME -->
+<div id="p-home" style="display:none">
+<div class="top"><h1>Hi, Evayo 👋</h1><p>Juba, South Sudan • Good Evening</p><span class="pill">✅ VERIFIED • ⭐ GOLD MEMBER</span></div>
+<div class="heroCard"><small>TOTAL BALANCE • ALL CURRENCIES</small><h2 id="balSSP">SSP 0</h2><p>≈ USD <b id="balUSD2" style="color:#fff">0</b> • 1 USD = 4,500 SSP • Updated now</p><div class="chipRow"><button class="chip on" onclick="setCur('SSP',this)">SSP • Main</button><button class="chip" onclick="setCur('USD',this)">USD <span id="balUSDChip">0</span></button><button class="chip" onclick="setCur('KES',this)">KES <span id="balKESChip">0</span></button><button class="chip" onclick="setCur('UGX',this)">UGX</button></div></div>
+<div class="actions"><div class="act" onclick="go('send')"><span>💸</span><b>Send</b><small>Free to EV</small></div><div class="act" onclick="go('deposit')"><span>⬇️</span><b>Deposit</b><small>Digitel/Zain</small></div><div class="act" onclick="go('withdraw')"><span>⬆️</span><b>Withdraw</b><small>Instant</small></div><div class="act" onclick="go('bill')"><span>🧾</span><b>Bills</b><small>Electricity</small></div></div>
+<div class="banner"><b>⚡ Flash Offer - Today Only</b><p>Deposit via Zain SSD and get 2% cashback. Limited to first 500 users.</p></div>
+<div class="box"><h3>Deposit Quickly <span>• 1 Tap</span></h3><div class="offer"><div onclick="go('deposit')"><b style="color:#f59e0b">Digitel SSD</b><p style="font-size:12px">Deposit in 30 sec<br>Fee: FREE</p></div><div onclick="go('deposit')"><b style="color:#22c55e">Zain SSD</b><p style="font-size:12px">2% Cashback today<br>Fee: FREE</p></div><div onclick="go('bank')"><b>KCB Bank</b><p style="font-size:12px">Link your bank<br>Instant transfer</p></div><div onclick="go('atm')"><b>🏧 ATM</b><p style="font-size:12px">Cardless code<br>No card needed</p></div></div></div>
+<div class="box"><h3>Recent Activity</h3><div id="vRecent">No activity yet - Try a deposit!</div><button class="btn-dark" onclick="go('history')">View All Transactions →</button></div>
+<div class="box"><h3>People You Send To Often</h3><div style="display:flex;gap:12px;text-align:center"><div><div style="width:48px;height:48px;background:#f59e0b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">👨🏾</div><p style="font-size:12px">Mama</p></div><div><div style="width:48px;height:48px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">👩🏾</div><p style="font-size:12px">Akol</p></div><div><div style="width:48px;height:48px;background:#7c3aed;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">🧑🏾</div><p style="font-size:12px">Deng</p></div><div onclick="go('send')"><div style="width:48px;height:48px;background:#1e293b;border:1px dashed #94a3b8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">+</div><p style="font-size:12px">New</p></div></div></div>
+</div>
+
+<!-- SEND -->
+<div id="p-send" class="page" style="display:none"><h2>Send Money 💸</h2><p>Free to EV Bank users. Fast to all banks.</p><div class="tabs"><button id="t-ev" class="on" onclick="setSend('EV Bank')">EV Bank</button><button id="t-mm" onclick="setSend('Mobile Money')">Digitel/Zain</button><button id="t-bank" onclick="setSend('Bank')">Bank</button></div><label>To - Phone / Name / Account</label><input id="sTo" placeholder="0920 123 456 or Name"><label>Amount</label><input id="sAmt" type="number" placeholder="10000"><label>Currency</label><select id="sCur"><option>SSP</option><option>USD</option><option>KES</option><option>UGX</option></select><label>Transaction PIN</label><input id="sPin" type="password" placeholder="**** Demo: 1234" maxlength="4"><button class="btn-gold" onclick="doSend()">SEND NOW →</button><button class="btn-dark" onclick="go('home')">Back Home</button></div>
+
+<!-- DEPOSIT -->
+<div id="p-deposit" class="page" style="display:none"><h2>Deposit Money ⬇️</h2><div class="tabs"><button id="d-dig" class="on" onclick="setDep('Digitel SSD')">Digitel</button><button id="d-zain" onclick="setDep('Zain SSD')">Zain</button><button id="d-bank" onclick="setDep('Bank')">Bank</button></div><label id="depLabel">Digitel Number</label><input id="dPhone" placeholder="0920 123 456"><label>Amount (SSP)</label><input id="dAmt" type="number" placeholder="10000"><div style="display:flex;gap:8px"><button class="btn-dark" onclick="document.getElementById('dAmt').value=5000">5,000</button><button class="btn-dark" onclick="document.getElementById('dAmt').value=10000">10,000</button><button class="btn-dark" onclick="document.getElementById('dAmt').value=50000">50,000</button></div><p>You will get a prompt on your phone. Enter your Mobile Money PIN to confirm.</p><button class="btn-gold" onclick="doDeposit()">DEPOSIT NOW</button><button class="btn-dark" onclick="go('home')">Back Home</button></div>
+
+<!-- WITHDRAW -->
+<div id="p-withdraw" class="page" style="display:none"><h2>Withdraw Money ⬆️</h2><label>Withdraw To</label><select id="wTo"><option>Digitel SSD</option><option>Zain SSD</option><option>KCB Bank</option><option>Ivory Bank</option><option>Cooperative Bank</option><option>ATM - Cardless Code</option></select><label>Amount (SSP)</label><input id="wAmt" type="number" placeholder="5000"><label>Transaction PIN</label><input id="wPin" type="password" placeholder="**** Demo: 1234" maxlength="4"><button class="btn-gold" onclick="doWithdraw()">WITHDRAW NOW</button><button class="btn-dark" onclick="go('home')">Back Home</button></div>
+
+<!-- BANK -->
+<div id="p-bank" class="page" style="display:none"><h2>Link Your Bank 🏦</h2><p>Connect your real bank to move money in & out of EV Bank instantly.</p><label>Select Bank</label><select id="bName"><option>KCB Bank South Sudan</option><option>Cooperative Bank</option><option>Ivory Bank</option><option>Equity Bank</option><option>Bank of South Sudan</option><option>Stanbic Bank</option><option>Ecobank</option><option>International Bank (SWIFT)</option></select><label>Account Number</label><input id="bAcc" placeholder="1234567890"><label>Account Name</label><input id="bHolder" placeholder="Your full name"><button class="btn-gold" onclick="linkBank()">LINK BANK SECURELY 🔒</button><div class="box"><h3>Linked Banks</h3><p id="bankList">No bank linked yet - Link one to unlock bank transfers.</p></div><button class="btn-dark" onclick="go('home')">Back Home</button></div>
+
+<!-- ATM -->
+<div id="p-atm" class="page" style="display:none"><h2>ATM Services 🏧</h2><div class="box" style="background:linear-gradient(135deg,#1e293b,#7c3aed)"><small>EV BANK • GOLD CARD</small><h2>•••• •••• •••• 4521</h2><p>Evayo John • Exp 12/29 • <b style="color:#22c55e">ACTIVE</b></p><button class="btn-dark" onclick="alert('Card Frozen! In real app, card blocked instantly.')">❄️ Freeze Card</button></div><label>Cardless Withdrawal Amount</label><input id="atmAmt" type="number" placeholder="10000"><button class="btn-gold" onclick="doATM()">GET ATM CODE</button><div id="atmCode" class="box" style="display:none"><h3>Your ATM Code</h3><h2 id="atmCodeVal" style="color:#f59e0b;font-size:34px;letter-spacing:6px">------</h2><p>Valid 10 minutes. Use at any ATM in Juba, Wau, Malakal.</p></div><button class="btn-dark" onclick="go('home')">Back Home</button></div>
+
+<!-- BILL -->
+<div id="p-bill" class="page" style="display:none"><h2>Pay Bills 🧾</h2><label>Bill Type</label><select id="billType"><option>Electricity - JEDCO</option><option>Water - SSUWC</option><option>School Fees</option><option>Airtime - Digitel</option><option>Airtime - Zain</option><option>TV - DSTV / GOTV</option></select><label>Account / Meter Number</label><input id="billAcc" placeholder="Meter / Phone"><label>Amount (SSP)</label><input id="billAmt" type="number" placeholder="5000"><button class="btn-gold" onclick="doBill()">PAY BILL</button><button class="btn-dark" onclick="go('home')">Back Home</button></div>
+
+<!-- HISTORY -->
+<div id="p-history" class="page" style="display:none"><h2>All Transactions 📋</h2><div class="box"><div id="vAll">No records yet</div></div><button class="btn-gold" onclick="alert('Statement will download as PDF in real bank.')">Download Statement (PDF)</button><button class="btn-dark" onclick="go('home')">Back Home</button></div>
+
+<div class="nav" id="mainNav" style="display:none"><button id="n-home" class="on" onclick="go('home')">🏠<br>Home</button><button onclick="go('send')">💸<br>Send</button><button onclick="go('deposit')">⬇️<br>Deposit</button><button onclick="go('atm')">🏧<br>ATM</button><button id="n-history" onclick="go('history')">📋<br>History</button></div>
+
+<script>
+var balSSP=125000, balUSD=250, balKES=15000, cur='SSP';
+var txs=[]; try{var s=JSON.parse(localStorage.getItem('evbank2')||'{}'); if(s.balSSP)balSSP=s.balSSP; if(s.balUSD)balUSD=s.balUSD; if(s.txs)txs=s.txs;}catch(e){}
+var sendMode='EV Bank', depMode='Digitel SSD';
+function saveAll(){localStorage.setItem('evbank2',JSON.stringify({balSSP:balSSP,balUSD:balUSD,txs:txs}))}
+function fmt(n){return n.toLocaleString()}
+function login(){ if(document.getElementById('loginPin').value!=='1234'){alert('Wrong PIN. Demo PIN is 1234');return;} document.getElementById('p-login').style.display='none'; document.getElementById('mainNav').style.display='flex'; go('home'); }
+function go(page){ ['login','home','send','deposit','withdraw','bank','atm','bill','history'].forEach(function(p){var el=document.getElementById('p-'+p); if(el)el.style.display='none'}); document.getElementById('p-'+page).style.display='block'; window.scrollTo(0,0); show(); }
+function setCur(c,el){ cur=c; document.querySelectorAll('.chip').forEach(function(ch){ch.classList.remove('on')}); if(el)el.classList.add('on'); show(); }
+function setSend(m){sendMode=m; ['t-ev','t-mm','t-bank'].forEach(function(id){document.getElementById(id).classList.remove('on')}); if(m==='EV Bank')document.getElementById('t-ev').classList.add('on'); if(m==='Mobile Money')document.getElementById('t-mm').classList.add('on'); if(m==='Bank')document.getElementById('t-bank').classList.add('on');}
+function setDep(m){depMode=m; ['d-dig','d-zain','d-bank'].forEach(function(id){document.getElementById(id).classList.remove('on')}); if(m==='Digitel SSD')document.getElementById('d-dig').classList.add('on'); if(m==='Zain SSD')document.getElementById('d-zain').classList.add('on'); if(m==='Bank')document.getElementById('d-bank').classList.add('on'); document.getElementById('depLabel').textContent=m+' Number';}
+function addTx(title,amt,type){txs.unshift({title:title,amt:amt,type:type,date:new Date().toLocaleString()}); saveAll(); show();}
+function doSend(){ var to=document.getElementById('sTo').value, amt=Number(document.getElementById('sAmt').value), pin=document.getElementById('sPin').value, c=document.getElementById('sCur').value; if(!to||!amt){alert('Enter receiver and amount');return;} if(pin!=='1234'){alert('Wrong PIN. Demo: 1234');return;} if(c==='SSP'&&amt>balSSP){alert('Not enough SSP');return;} if(c==='SSP')balSSP-=amt; else balUSD-=amt; addTx('Send to '+to+' ('+sendMode+' - '+c+')',amt,'Send'); alert('Sent! '+c+' '+fmt(amt)+' to '+to+' via '+sendMode); document.getElementById('sTo').value='';document.getElementById('sAmt').value='';document.getElementById('sPin').value=''; go('home');}
+function doDeposit(){ var amt=Number(document.getElementById('dAmt').value); if(!amt){alert('Enter amount');return;} balSSP+=amt; addTx('Deposit from '+depMode,amt,'Deposit'); alert('Deposit Request Sent! Check your '+depMode+' phone and enter Mobile Money PIN. Demo: Added instantly.'); go('home');}
+function doWithdraw(){ var to=document.getElementById('wTo').value, amt=Number(document.getElementById('wAmt').value), pin=document.getElementById('wPin').value; if(!amt){alert('Enter amount');return;} if(pin!=='1234'){alert('Wrong PIN. Demo: 1234');return;} if(amt>balSSP){alert('Not enough balance');return;} balSSP-=amt; addTx('Withdraw to '+to,amt,'Withdraw'); alert('Success! SSP '+fmt(amt)+' sent to '+to); go('home');}
+function linkBank(){ var n=document.getElementById('bName').value, a=document.getElementById('bAcc').value; if(!a){alert('Enter account number');return;} document.getElementById('bankList').innerHTML='✅ '+n+' •••• '+a.slice(-4)+' - VERIFIED'; alert('Bank Linked! 10 SSP test deposit sent to verify.');}
+function doATM(){ var amt=Number(document.getElementById('atmAmt').value); if(!amt){alert('Enter amount');return;} if(amt>balSSP){alert('Not enough balance');return;} var code=Math.floor(100000+Math.random()*900000); document.getElementById('atmCode').style.display='block'; document.getElementById('atmCodeVal').textContent=code; balSSP-=amt; addTx('ATM Cardless Withdrawal',amt,'ATM'); alert('ATM Code: '+code+' - Use within 10 mins.');}
+function doBill(){ var t=document.getElementById('billType').value, amt=Number(document.getElementById('billAmt').value); if(!amt){alert('Enter amount');return;} if(amt>balSSP){alert('Not enough balance');return;} balSSP-=amt; addTx('Bill: '+t,amt,'Bill'); alert('Bill Paid! '+t+' - SSP '+fmt(amt)); go('home');}
+function show(){ var main = cur==='SSP' ? 'SSP '+fmt(balSSP) : cur==='USD' ? 'USD '+fmt(balUSD) : cur==='KES' ? 'KES '+fmt(balKES) : 'UGX 0'; document.getElementById('balSSP').textContent=main; document.getElementById('balUSD2').textContent=fmt(Math.round(balSSP/4500)); document.getElementById('balUSDChip').textContent=fmt(balUSD); document.getElementById('balKESChip').textContent=fmt(balKES); var recent='', all=''; for(var i=0;i<txs.length&&i<5;i++){ recent+='<div class="item"><span>'+txs[i].title+'<small>'+txs[i].date+'</small></span><b>'+(txs[i].type==='Deposit'?'+':'-')+' SSP '+fmt(txs[i].amt)+'</b></div>'; } for(var j=0;j<txs.length;j++){ all+='<div class="item"><span>'+txs[j].title+'<small>'+txs[j].date+'</small></span><b>'+fmt(txs[j].amt)+'</b></div>'; } document.getElementById('vRecent').innerHTML=recent||'No activity yet - Try a deposit!'; document.getElementById('vAll').innerHTML=all||'No records yet'; }
+show();
+</script>
+<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }</script>
+</body>
+  </html>
